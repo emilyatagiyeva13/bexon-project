@@ -1,0 +1,702 @@
+/* 1. Şrift və Ümumi Sıfırlama */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+*,
+body {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background-color: #ECF0F0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    transition: background 0.3s ease;
+    
+    &.menu-is-open {
+        #page-wrapper {
+            filter: blur(12px);
+            pointer-events: none;
+        }
+
+        #body-overlay {
+            display: block;
+            opacity: 1;
+        }
+    }
+    .page-wrapper{
+        background-color: #ECF0F0;
+    }
+}
+
+/* 2. Səhifə Örtükləri */
+#body-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 998;
+    display: none;
+    transition: 0.4s;
+}
+
+/* 3. Naviqasiya (Oval Header) */
+nav.nav-side {
+    display: flex;
+    justify-content: space-between;
+    background-color: #fff;
+    align-items: center;
+    padding: 30px;
+    margin: 0px 20px 0px 20px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 20px;
+    position: relative;
+
+
+    .links ul {
+        display: flex;
+        gap: 25px;
+
+        li {
+            list-style: none;
+
+            a {
+                text-decoration: none;
+                color: #000;
+                font-size: 15px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+
+                &:hover {
+                    color: #1E8A8A;
+                }
+            }
+        }
+    }
+
+    .nav-right {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+
+        .bwBtn{
+            border: 1px solid #fff;
+            background-color: white;
+        }
+
+        .nav-search {
+            width: 45px;
+            height: 45px;
+            background: #f0f4f4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .nav-button {
+            background-color: #1E8A8A;
+            color: #fff;
+            border-radius: 50px;
+            padding: 6px 6px 6px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+
+            span {
+                font-size: 14px;
+                font-weight: 700;
+            }
+
+            i {
+                background: #0b2d30;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+            }
+        }
+
+        .nav-menu {
+            background: none;
+            border: none;
+            font-size: 26px;
+            cursor: pointer;
+            color: #333;
+        }
+    }
+}
+
+/* 4. Hero Section (Service Başlığı) */
+.service-hero {
+    margin: 0 20px;
+    height: 480px;
+    border-radius: 30px;
+    background: linear-gradient(rgba(11, 45, 48, 0.85), rgba(11, 45, 48, 0.85)),
+        url('../assets/images/pheader-bg.webp');
+    /* Şəkil yolunu yoxla */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .hero-content {
+        text-align: center;
+        color: white;
+
+        h1 {
+            font-size: 85px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            i {
+                font-size: 13px;
+                color: #4db3a2;
+            }
+
+            span {
+                font-size: 14px;
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+/* 5. Xidmət Kartları (Service Cards - AOS Section) */
+.aos-section-1 {
+    padding: 80px 0;
+
+    .card {
+        background-color: #fff;
+        border: none;
+        border-radius: 24px;
+        padding: 50px 40px;
+        height: 100%;
+        transition: all 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+
+        /* Kartın içindəki ikon (fa-user və s.) */
+        i.fa-user,
+        i.card-icon {
+            font-size: 55px;
+            color: #1E8A8A;
+            margin-bottom: 30px;
+            transition: color 0.4s ease;
+        }
+
+        .card-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0b2d30;
+            margin-bottom: 20px;
+            transition: color 0.4s ease;
+        }
+
+        .card-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #666;
+            margin-bottom: 30px;
+            transition: color 0.4s ease;
+        }
+
+        /* "Read More" tipli linklər */
+        a.links {
+            text-decoration: none;
+            color: #0b2d30;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.4s ease;
+
+            &::after {
+                content: '\f061';
+                /* FontAwesome ox işarəsi */
+                font-family: 'Font Awesome 6 Free';
+                font-weight: 900;
+                font-size: 14px;
+            }
+        }
+
+        /* Kartın üzərinə gələndə (Hover) */
+        &:hover {
+            background-color: #1E8A8A;
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(30, 138, 138, 0.2);
+
+            .card-title,
+            .card-text,
+            a.links,
+            i.fa-user,
+            i.card-icon {
+                color: #fff;
+            }
+
+            a.links {
+                gap: 15px;
+                /* Ok bir az sağa sürüşsün */
+            }
+        }
+    }
+}
+
+/* 6. Sağdakı Menyu (Overlay Menu) */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    right: -500px;
+    /* Sağda gizli */
+    bottom: 0;
+    width: 450px;
+    background: #0b2d30;
+    color: white;
+    padding: 60px 45px;
+    z-index: 1000;
+    transition: right 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+    box-shadow: -15px 0 50px rgba(0, 0, 0, 0.3);
+
+    &.active {
+        right: 0;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: none;
+        font-size: 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: #4db3a2;
+            margin-right: 15px;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+    }
+
+    .description {
+        font-size: 20px;
+        line-height: 1.8;
+        color: #92a3a0;
+        margin-bottom: 40px;
+    }
+
+    .search-box {
+        display: flex;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 40px;
+
+        input {
+            border: none;
+            padding: 15px;
+            flex: 1;
+            outline: none;
+            color: #333;
+        }
+
+        button {
+            background: none;
+            border: none;
+            padding: 0 20px;
+            color: #333;
+            font-size: 18px;
+        }
+    }
+
+    .contact-info {
+        h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+
+            label {
+                color: #6a7c78;
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            p {
+                font-size: 16px;
+                font-weight: 600;
+                margin-top: 5px;
+            }
+        }
+    }
+}
+
+/* Pricing Kartlarının Ümumi Konteyneri */
+.pricing-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 50px 40px;
+    height: 100%;
+    transition: 0.4s ease;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+
+    .plan-header {
+        margin-bottom: 25px;
+
+        h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0b2d30;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #666;
+            font-size: 15px;
+        }
+    }
+
+    .price {
+        margin-bottom: 30px;
+        display: flex;
+        align-items: baseline;
+        color: #0b2d30;
+
+        .currency {
+            font-size: 24px;
+            font-weight: 700;
+            align-self: flex-start;
+            margin-top: 10px;
+        }
+
+        .amount {
+            font-size: 65px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .duration {
+            font-size: 15px;
+            color: #666;
+            margin-left: 5px;
+        }
+    }
+
+    .choose-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 15px;
+        border: 1px solid #1E8A8A;
+        border-radius: 50px;
+        text-decoration: none;
+        color: #0b2d30;
+        font-weight: 700;
+        margin-bottom: 35px;
+        transition: 0.3s;
+
+        i {
+            background: #0b2d30;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        &:hover {
+            background: #1E8A8A;
+            color: #fff;
+
+            i {
+                background: #fff;
+                color: #1E8A8A;
+            }
+        }
+    }
+
+    .features {
+        list-style: none;
+        padding: 0;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #555;
+
+            i {
+                color: #1E8A8A;
+                font-size: 14px;
+            }
+        }
+    }
+
+    /* YAŞIL KART (Active) */
+    &.active {
+        background-color: #1E8A8A;
+        border-color: #1E8A8A;
+
+        .plan-header h3,
+        .plan-header p,
+        .price,
+        .price .duration,
+        .features li {
+            color: #fff;
+        }
+
+        .price .amount,
+        .price .currency {
+            color: #fff;
+        }
+
+        .features li i {
+            color: #fff;
+        }
+
+        .choose-btn {
+            background: #fff;
+            color: #0b2d30;
+            border-color: #fff;
+
+            &:hover {
+                background: transparent;
+                color: #fff;
+
+                i {
+                    background: #fff;
+                    color: #1E8A8A;
+                }
+            }
+        }
+    }
+}
+
+/* Başlığın üstündəki kiçik etiket (Badge) */
+.pricing-badge-container {
+    margin-bottom: 15px;
+}
+
+.pricing-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent;
+    border: 1px dashed #1E8A8A;
+    /* Şəkildəki qırıq xətlər */
+    padding: 6px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0b2d30;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.pricing-badge i {
+    color: #1E8A8A;
+    font-size: 14px;
+}
+
+/* "Our Pricing Plan" Ana Başlığı */
+.pricing-title {
+    font-size: 45px;
+    font-weight: 800;
+    color: #0b2d30;
+}
+
+.pricing-title .highlight {
+    color: #1E8A8A;
+}
+
+
+.price {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 2px;
+}
+
+.price .currency {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.price .amount {
+    font-size: 65px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Karusel sahəsinin ümumi stili */
+.brand-carousel-section {
+    padding: 80px 0;
+    background-color: #f8fbfb;
+    overflow: hidden;
+}
+
+.carousel-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Sürüşmə zolağı */
+.logo-track-wrapper {
+    overflow: hidden;
+    width: 450px;
+    white-space: nowrap;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.logo-track {
+    display: flex;
+    gap: 25px;
+    width: max-content;
+}
+
+/* Vahid istiqamətli animasiya (Soldan sağa axın üçün) */
+.scroll-unified {
+    animation: scrollUnified 15s linear infinite;
+}
+
+@keyframes scrollUnified {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Loqo kartlarının dizaynı */
+.logo-item {
+    background: #fff;
+    padding: 15px 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-item img {
+    height: 32px;
+    filter: grayscale(100%);
+    opacity: 0.5;
+    transition: 0.3s ease;
+}
+
+.logo-item:hover img {
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+/* Mərkəzi fırlanan dairə */
+.center-info-circle {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.9);
+    filter: blur(2px);
+}
+
+.dotted-border {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1.5px dashed #1E8A8A;
+    border-radius: 50%;
+    animation: rotateCircle 20s linear infinite;
+}
+
+@keyframes rotateCircle {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.count-badge {
+    background-color: #1E8A8A;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+.brand-link {
+    color: #0b2d30;
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: #1E8A8A;
+}
